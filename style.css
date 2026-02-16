@@ -1,8 +1,9 @@
 /* ================= BACKGROUND ================= */
+/* ================= BACKGROUND ================= */
 body{
     margin:0;
-    height:100vh;
-    overflow:hidden;
+    min-height:100vh; /* Changed from height to min-height */
+    overflow-y: auto; /* Changed from hidden to auto to allow scrolling */
     background: radial-gradient(circle at center,#0a0a0f,#000000 70%);
     font-family:'Segoe UI',sans-serif;
     color:#eaeaea;

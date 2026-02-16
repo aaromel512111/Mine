@@ -1,0 +1,192 @@
+/* ================= BACKGROUND ================= */
+body{
+    margin:0;
+    height:100vh;
+    overflow:hidden;
+    background: radial-gradient(circle at center,#0a0a0f,#000000 70%);
+    font-family:'Segoe UI',sans-serif;
+    color:#eaeaea;
+    text-align:center;
+}
+
+/* breathing darkness */
+.overlay{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:rgba(0,0,0,0.35);
+    animation:breathe 6s infinite alternate;
+    z-index:1;
+}
+
+@keyframes breathe{
+    from{opacity:.35;}
+    to{opacity:.55;}
+}
+
+/* ================= CONTENT ================= */
+.container{
+    position:relative;
+    z-index:5;
+    top:50%;
+    transform:translateY(-50%);
+    max-width:650px;
+    margin:auto;
+    padding:20px;
+}
+
+.title{
+    font-size:42px;
+    letter-spacing:3px;
+    text-shadow:0 0 18px rgba(255,255,255,.25);
+}
+
+.typing{
+    margin-top:20px;
+    font-size:20px;
+    color:#cfcfcf;
+    min-height:60px;
+}
+
+.btn{
+    margin-top:25px;
+    padding:12px 28px;
+    background:#0f0f14;
+    color:#fff;
+    border:1px solid #333;
+    border-radius:30px;
+    cursor:pointer;
+    transition:.4s;
+}
+
+.btn:hover{
+    background:#16161f;
+    transform:scale(1.08);
+    box-shadow:0 0 25px rgba(255,255,255,.15);
+}
+
+.letter{
+    margin-top:30px;
+    opacity:0;
+    transition:2s;
+    line-height:1.7;
+    font-size:19px;
+}
+
+.letter.show{opacity:1;}
+
+.end{
+    margin-top:20px;
+    font-size:22px;
+    color:#ffffff;
+    text-shadow:0 0 12px rgba(255,255,255,.25);
+}
+
+/* ================= HEARTS ================= */
+.heart{
+    position:fixed;
+    width:12px;
+    height:12px;
+    background:#ff2e63;
+    transform:rotate(45deg);
+    animation:floatUp linear forwards;
+    z-index:2;
+}
+
+.heart:before,.heart:after{
+    content:'';
+    position:absolute;
+    width:12px;height:12px;
+    background:#ff2e63;
+    border-radius:50%;
+}
+
+.heart:before{top:-6px;left:0;}
+.heart:after{left:-6px;top:0;}
+
+@keyframes floatUp{
+    to{transform:translateY(-110vh) rotate(45deg);opacity:0;}
+}
+
+/* ================= ROSE PETALS ================= */
+.petal{
+    position:fixed;
+    width:14px;
+    height:10px;
+    background:#8b0000;
+    border-radius:70% 30% 70% 30%;
+    opacity:.8;
+    animation:fall linear forwards;
+    z-index:2;
+}
+
+@keyframes fall{
+    to{
+        transform:translateY(110vh) rotate(360deg);
+        opacity:0;
+    }
+}
+
+/* ================= STARS ================= */
+canvas{
+    position:fixed;
+    top:0;
+    left:0;
+    z-index:0;
+}
+
+/* ================= LOCK SCREEN ================= */
+#lockScreen{
+    position:fixed;
+    width:100%;
+    height:100%;
+    background:#000;
+    z-index:999;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+    transition:opacity .8s;
+}
+
+.lockBox{
+    text-align:center;
+    color:white;
+}
+
+.lockBox h2{
+    font-weight:300;
+    letter-spacing:2px;
+    margin-bottom:20px;
+}
+
+.lockBox input{
+    padding:12px 18px;
+    background:#0f0f14;
+    border:1px solid #333;
+    color:white;
+    outline:none;
+    border-radius:25px;
+    text-align:center;
+    font-size:16px;
+}
+
+.lockBox button{
+    margin-top:15px;
+    padding:10px 25px;
+    border:none;
+    background:#111;
+    color:white;
+    border-radius:25px;
+    cursor:pointer;
+    transition:.3s;
+}
+
+.lockBox button:hover{
+    background:#1c1c26;
+}
+
+#error{
+    color:#ff4d6d;
+    margin-top:10px;
+    height:18px;
+}
